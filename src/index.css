@@ -1,0 +1,222 @@
+/* src/index.css */
+@import 'tailwindcss';
+
+/**
+ * Dark Red Tactical Palette:
+ * - Deep oxblood-black surfaces (--color-void, --color-chassis, --color-panel)
+ * - Rich dark-red structural gridlines
+ * - High-contrast crimson accent (keeps dark text on tabs/buttons crisp and readable)
+ */
+@theme {
+  /* Dark Red Base Surfaces & Borders */
+  --color-void: #0b0304;
+  --color-chassis: #160608;
+  --color-panel: #21090c;
+  --color-gridline: #42141a;
+  --color-gridline-strong: #662029;
+
+  /* Primary Tactical Crimson & Semantic Accents */
+  --color-signal-orange: #c81e2b;
+  --color-signal-orange-hover: #e32b39;
+  --color-signal-orange-dim: #6e0f17;
+  --color-bone: #f4efec;
+  --color-ash: #b39b9e;
+  --color-telemetry: #38bdf8;
+
+  /* Typography Stacks */
+  --font-display: 'Chakra Petch', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-void);
+    color: var(--color-bone);
+    /* Deep crimson dot-matrix grid with subtle overhead glow */
+    background-image:
+      radial-gradient(circle at 50% 0%, rgba(200, 30, 43, 0.14) 0%, transparent 55%),
+      radial-gradient(rgba(200, 30, 43, 0.2) 1px, transparent 1px);
+    background-size:
+      100% 100%,
+      28px 28px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-signal-orange);
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-void);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-gridline-strong);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-signal-orange);
+  }
+}
+
+/* Subtle CRT scanline overlay */
+.crt-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.025) 0px,
+    rgba(255, 255, 255, 0.025) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* ==========================================================================
+   LIVE TELEMETRY & RADIO OSCILLOSCOPE ANIMATIONS
+   ========================================================================== */
+
+/* Sharp avionics-style LED blink for status indicator dots */
+@keyframes led-blink {
+  0%,
+  45%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 8px currentColor;
+  }
+  50%,
+  85% {
+    opacity: 0.2;
+    box-shadow: 0 0 0 transparent;
+  }
+}
+
+/* Subtle pulse for status text (stays readable, never drops to 0%) */
+@keyframes status-flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Seamless horizontal oscilloscope travel (requires a 2x-wide repeating SVG wave) */
+@keyframes wave-flow {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Gentle signal-strength amplitude fluctuation */
+@keyframes wave-fluctuate {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  25% {
+    transform: scaleY(0.68);
+  }
+  55% {
+    transform: scaleY(1.25);
+  }
+  80% {
+    transform: scaleY(0.82);
+  }
+}
+
+/* High-frequency static burst shown briefly while switching radio stations */
+@keyframes static-jitter {
+  0%,
+  100% {
+    transform: translateY(0) scaleY(0.45);
+  }
+  33% {
+    transform: translateY(-2px) scaleY(1.3);
+  }
+  66% {
+    transform: translateY(2px) scaleY(0.3);
+  }
+}
+
+.animate-led-blink {
+  animation: led-blink 1.6s steps(2, end) infinite;
+}
+
+.animate-status-flicker {
+  animation: status-flicker 1.6s ease-in-out infinite;
+}
+
+.oscilloscope-track {
+  width: 200%;
+  animation: wave-flow var(--wave-speed, 3.2s) linear infinite;
+}
+
+.oscilloscope-track-secondary {
+  width: 200%;
+  animation: wave-flow var(--wave-speed-alt, 5.4s) linear infinite reverse;
+}
+
+.oscilloscope-fluctuate {
+  transform-origin: center;
+  animation: wave-fluctuate 3.6s ease-in-out infinite;
+}
+
+.oscilloscope-static {
+  transform-origin: center;
+  animation: static-jitter 0.12s steps(2, end) infinite;
+}
+
+/* Accessibility: pause animations for visitors who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-led-blink,
+  .animate-status-flicker,
+  .oscilloscope-track,
+  .oscilloscope-track-secondary,
+  .oscilloscope-fluctuate,
+  .oscilloscope-static,
+  .animate-radar-spin,
+  .animate-bg-scan {
+    animation: none;
+  }
+}
+
+/* Slow ambient rotation for the background radar rings */
+@keyframes radar-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Gentle vertical CRT scan sweep across the backdrop */
+@keyframes bg-scan {
+  0% {
+    transform: translateY(-20vh);
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+
+.animate-radar-spin {
+  animation: radar-spin 90s linear infinite;
+}
+
+.animate-bg-scan {
+  animation: bg-scan 12s linear infinite;
+}
