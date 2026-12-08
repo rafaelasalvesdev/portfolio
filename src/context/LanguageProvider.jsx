@@ -15,7 +15,7 @@ const LOCALES = { en, 'pt-BR': ptBR };
 
 function detectInitialLanguage() {
   try {
-    const saved = localStorage.gitItem(STORAGE_KEY);
+    const saved = localStorage.getItem(STORAGE_KEY);
     if (saved === 'en' || saved === 'pt-BR') return saved;
   } catch {
     // Ignore storage errors in strict privacy browsers

@@ -10,6 +10,7 @@ export const en = {
     unitLabel: 'RAFAELA ALVES',
     statusNominal: 'AVAILABLE',
     resumeShort: 'CV / PDF',
+    languageSelectorLabel: 'Language selector',
   },
 
   hero: {
@@ -34,6 +35,8 @@ export const en = {
     autoScanOn: 'AUTO: ON',
     autoScanOff: 'AUTO: OFF',
     tunerLabel: 'TUNER',
+    tunerTitle: 'Click to cycle station',
+    nextStationLabel: 'Next radio station',
     transcriptionLabel: 'TRANSCRIPTION',
     motto: 'Combining visual communication, typography, and usability with clean, modular code.',
     stations: [
@@ -82,6 +85,7 @@ export const en = {
   profile: {
     ...SHARED_PROFILE,
     resumeUrl: '/Rafaela-dos-Santos-Alves-CV-EN.pdf',
+    panelLabel: 'PROFILE',
     sectionTitle: 'RAFAELA DOS SANTOS ALVES',
     sectionSubtitle: 'JUNIOR WEB DEVELOPER · FRONT-END & UI/UX',
     callout:
@@ -105,6 +109,7 @@ export const en = {
     meterTitle: 'CORE CAPABILITIES',
     meterUnit: 'LVL 01—10',
     toolbeltTitle: 'ACTIVE TOOLBELT',
+    toolbeltUnit: 'MODULES',
     skills: [
       { ...SHARED_SKILLS[0], name: 'HTML5, CSS3 (Grid / Flexbox) & Responsive UI' },
       { ...SHARED_SKILLS[1], name: 'UI/UX, Figma, HCI, Accessibility & Visual Design' },
@@ -204,14 +209,19 @@ export const en = {
     subheading: 'SELECT A UNIT TO INSPECT ARCHITECTURE & IMPLEMENTATION DETAILS',
     unitsLabel: 'UNITS',
     unitsSublabel: 'REGISTERED IN ARCHIVE',
-    searchPlaceholder: 'SEARCH BY TITLE, FEATURE, OR STACK (E.G. REACT, ANGULAR, DJANGO)...',
+    unitPrefix: 'UNIT',
+    searchPlaceholder:
+      'SEARCH BY TITLE, FEATURE, OR STACK (E.G. NEXT.JS, DJANGO, FLUTTER, ANGULAR)...',
+    clearSearchLabel: 'Clear search',
     sortLabel: 'Sort projects',
     sortFeatured: 'SORT: FEATURED',
     sortLatest: 'SORT: LATEST',
+    categoriesAriaLabel: 'Project categories',
     categories: {
       all: 'ALL',
       frontend: 'FRONT-END',
       fullstack: 'FULL-STACK',
+      mobile: 'MOBILE',
       desktop: 'DESKTOP',
     },
     emptyTitle: '[ NO DATA FEED ]',
@@ -236,62 +246,122 @@ export const en = {
     {
       id: 'PRJ-01',
       ...SHARED_PROJECTS['PRJ-01'],
-      badge: 'FRONT-END',
-      status: 'DEPLOYED',
-      title: 'Bilingual Web Portfolio',
+      badge: 'FULL-STACK',
+      status: 'COMPLETED',
+      title: "The Adventurer's Guild Hall",
       shortDescription:
-        'Responsive personal portfolio web app built with React, Vite, and Tailwind CSS, featuring PT-BR/EN switching for local and international recruiters.',
+        'Medieval TTRPG–themed developer portfolio built with Next.js App Router, featuring a playable d20 die, radar character sheet, drag-and-drop spellbook, and IndexedDB journal.',
       longDescription:
-        'Personal web application created to present front-end development and UI/UX design projects with modular architecture, distinct visual direction, and effortless navigation.',
+        'Interactive developer portfolio styled after classic D&D sourcebooks, combining tabletop-RPG storytelling with modern Next.js 16 and React 19 architecture—including a Quest Log with rarity filters, playable d20 initiative roller, and validated contact form.',
       challenge:
-        'Structuring adaptive layouts across screen sizes while keeping every section, filter, and downloadable resume cleanly synchronized between English and Brazilian Portuguese.',
+        'Delivering complex interactive features—accessible drag-and-drop skill loadouts, live-queried browser notes, and spam-protected email dispatch—while maintaining cohesive medieval design and fast static/cached rendering.',
       solution:
-        'Built with modular React components in Vite, responsive utility styling in Tailwind CSS, and a zero-dependency Context API language engine with localStorage persistence.',
+        'Built with Next.js 16 (App Router, Cache Components), TypeScript, and Tailwind CSS 4, integrating Recharts for the 6-axis stat radar, @dnd-kit/core for the Spellbook, Dexie 4 (IndexedDB) for the Journal, and Zod + Resend Server Actions with honeypot protection.',
     },
     {
       id: 'PRJ-02',
       ...SHARED_PROJECTS['PRJ-02'],
-      badge: 'FRONT-END',
+      badge: 'FULL-STACK',
       status: 'COMPLETED',
-      title: 'Reading Tracker Web App',
+      title: 'Apex Fitness — Gym Key Control System',
       shortDescription:
-        'Full CRUD web application to manage books, user profiles, and custom reading lists, complete with dynamic genre filters and gamified achievements.',
+        'Full-stack Django system for gym key inventory, multi-key loans, conflict-free reservations, renewal workflows, Chart.js analytics, and automated email notifications.',
       longDescription:
-        'Front-end web application created to help readers organize personal libraries, track reading progress, and stay engaged through milestone achievements.',
+        'Institutional Projeto Integrador web application (UFSM) built across 8 modular Django apps to centralize physical key inventory, room access control, loan tracking, reservations, and operational auditing for gyms.',
       challenge:
-        'Coordinating multiple CRUD entities (books, user profiles, and custom lists) alongside real-time genre filtering and gamification rules in a clean interface.',
+        'Modeling complex domain rules—multi-environment and master keys, proactive main-access validation for internal rooms, reservation conflict prevention, role-based permissions, and audit-locked loan histories.',
       solution:
-        'Architected modular Angular components in TypeScript paired with responsive layouts built with Bootstrap.',
+        'Architected 8 modular Django 6 apps in Python applying OOP inheritance and composition, backed by SQLite/PostgreSQL, dynamic multi-key formsets, Bootstrap 5 + Chart.js dashboards, and automated HTML/TXT email alerts for overdue returns and renewals.',
     },
     {
       id: 'PRJ-03',
       ...SHARED_PROJECTS['PRJ-03'],
-      badge: 'FULL-STACK',
+      badge: 'MOBILE',
       status: 'COMPLETED',
-      title: 'Car Wash Management System (LavaCar)',
+      title: 'D&D Spell Grimoire',
       shortDescription:
-        'Full-stack web application to manage appointments, services, and daily operational records for a car wash with relational persistence.',
+        'Cross-platform Flutter digital grimoire and spell-slot tracker for tabletop RPG spellcasters, featuring multi-character management and Supabase cloud sync.',
       longDescription:
-        'Operational management web app designed to centralize customer appointments, service tracking, and day-to-day lookup workflows for a car wash business.',
+        'Cross-platform mobile and web app built for D&D players to organize multiple spellcasting characters, maintain isolated per-character grimoires, track spell slots per circle (I–IX), and sync everything across devices in the cloud.',
       challenge:
-        'Structuring clear business rules and maintaining relational integrity across appointments and services for reliable everyday queries.',
+        'Keeping per-character spellbooks isolated while supporting instant search and filters, one-tap casting, Long Rest resets, automatic D&D 5e slot suggestions by class and level, and secure cloud persistence.',
       solution:
-        'Modeled a relational PostgreSQL/SQL database schema backed by structured business logic and views in Python and Django.',
+        'Built in Flutter and Dart with a layered architecture (model, repository, service, controller, ui), Provider state management, Supabase + PostgreSQL with RLS policies, custom portrait uploads with class crest fallbacks, and automated Flutter tests.',
     },
     {
       id: 'PRJ-04',
       ...SHARED_PROJECTS['PRJ-04'],
       badge: 'DESKTOP',
       status: 'IN PROGRESS',
-      title: 'Ad Astra — Offline-First Desktop Hub',
+      title: 'Ad Astra — Offline-First Creative Studio',
       shortDescription:
-        'Prompt Gallery module of an Electron desktop app supporting reference images, color-coded tags, and direct local disk persistence.',
+        'Offline-first Electron desktop workspace combining Evernote and Notion for fiction writers and TTRPG Dungeon Masters—currently featuring a local Prompt Gallery with disk image storage.',
       longDescription:
-        'Offline-first desktop workspace module designed for visually organizing reusable prompts and reference imagery without relying on cloud services or volatile browser storage.',
+        'A passion-project desktop studio built for creators to organize novels, notebooks, worldbuilding, characters, family trees, a customizable modular dashboard, and visual prompts completely offline using local hard-drive storage. Currently in early development with the Prompt Gallery module implemented.',
       challenge:
-        'Preventing data and image loss from browser cache clearing while delivering smooth, visual organization completely offline.',
+        'Designing a private, zero-cloud desktop architecture where manuscripts and reference imagery live safely in a portable local folder without relying on volatile browser caches or external services.',
       solution:
-        'Built in Electron with HTML5, CSS3, and JavaScript, featuring reference image support, color-coded tagging, and direct file persistence on the local hard drive.',
+        'Built with Electron, Node.js, HTML5, CSS3, and vanilla JavaScript using custom IPC handlers for portable JSON and local disk image storage (including automatic cleanup of unused images and direct clipboard screenshot pasting), paired with a custom editorial UI shell.',
+    },
+    {
+      id: 'PRJ-05',
+      ...SHARED_PROJECTS['PRJ-05'],
+      badge: 'FRONT-END',
+      status: 'COMPLETED',
+      title: 'Lombada — Reading Tracker',
+      shortDescription:
+        'Offline-first Angular 19 reading tracker SPA inspired by Goodreads, with book & reader CRUD, virtual bookshelves, cover uploads, and gamified reader tiers.',
+      longDescription:
+        'Single-page web application developed at UFSM to help readers catalog personal libraries, track reading status (Want to Read, Reading, Completed), manage reader profiles, and unlock gamified progression levels and medals.',
+      challenge:
+        'Coordinating full CRUD across books and community reader profiles—including Base64 cover/avatar uploads, reactive form validation, genre filtering, and automatic tier calculation—completely offline in the browser.',
+      solution:
+        'Architected with Angular 19 standalone components, TypeScript, Reactive Forms, and Bootstrap 5.3, paired with Dexie.js (IndexedDB) for local persistence and SweetAlert2 for confirmation dialogs and toast feedback.',
+    },
+    {
+      id: 'PRJ-06',
+      ...SHARED_PROJECTS['PRJ-06'],
+      badge: 'FRONT-END',
+      status: 'DEPLOYED',
+      title: 'Inkwell Studio — Author Website Template',
+      shortDescription:
+        'Zero-dependency bilingual (EN/PT-BR) website template for novelists and Interactive Fiction authors, with dark/light theme, playable IF mini-demo, and filterable devlog hub.',
+      longDescription:
+        'Responsive multi-page static website template tailored for novelists, Interactive Fiction creators, and Visual Novel developers to present upcoming concepts, WIP progress bars, completed releases, lore/character modals, and devlogs.',
+      challenge:
+        'Delivering rich editorial interactivity—instant EN/PT-BR switching, persistent dark/light themes, stat-driven playable story choices, and dynamic URL-parameter article pages—without build tools or external frameworks.',
+      solution:
+        'Engineered in pure HTML5, CSS3 custom properties, and vanilla JavaScript with a centralized i18nData dictionary, localStorage persistence, searchable/filterable devlogs, and live deployment on GitHub Pages.',
+    },
+    {
+      id: 'PRJ-07',
+      ...SHARED_PROJECTS['PRJ-07'],
+      badge: 'FRONT-END',
+      status: 'COMPLETED',
+      title: 'UFSM Room Scheduling System',
+      shortDescription:
+        'Client-side institutional room booking web app built for Software Engineering at UFSM, with automatic time-conflict detection and 14 QUnit tests achieving 100% coverage.',
+      longDescription:
+        'Academic web application styled with UFSM institutional visual identity to manage classrooms, labs, and auditoriums alongside a chronological upcoming bookings dashboard that prevents duplicate reservations.',
+      challenge:
+        'Guaranteeing accurate interval overlap detection (while still permitting consecutive back-to-back bookings) and keeping core scheduling rules testable independently of the DOM.',
+      solution:
+        'Separated pure business logic (*-core.js) from DOM views (*-view.js) in ES6+ JavaScript with localStorage persistence, reaching 100% NYC code coverage across 14 QUnit tests alongside ESLint, UML diagrams, and MkDocs CI documentation.',
+    },
+    {
+      id: 'PRJ-08',
+      ...SHARED_PROJECTS['PRJ-08'],
+      badge: 'FRONT-END',
+      status: 'ACTIVE',
+      title: 'Bilingual Tactical Web Portfolio',
+      shortDescription:
+        'Responsive tactical-HUD personal portfolio built with React 19, Vite, and Tailwind CSS 4, featuring EN/PT-BR switching, interactive radio receiver, and filterable project archive.',
+      longDescription:
+        'Personal front-end and UI/UX portfolio crafted with a dark-crimson tactical HUD aesthetic, modular React architecture, synchronized bilingual resumes, scrollspy navigation, and keyboard-accessible project modals.',
+      challenge:
+        'Balancing a distinctive industrial visual direction with responsive layouts, keyboard and reduced-motion accessibility, and full EN/PT-BR localization without external i18n dependencies.',
+      solution:
+        'Built with React 19, Vite, and Tailwind CSS 4 using a zero-dependency Context API language engine with localStorage persistence, custom SVG/CSS oscilloscope animations, and clean shared/locale data modules.',
     },
   ],
 
@@ -300,6 +370,10 @@ export const en = {
     subheading: 'OPEN TO JUNIOR WEB DEVELOPER (FRONT-END & UI/UX) ROLES',
     channelsTitle: 'DIRECT CHANNELS',
     formTitle: 'TRANSMIT MESSAGE',
+    formStatusHttps: 'HTTPS // READY',
+    formStatusMailto: 'MAILTO // READY',
+    mailtoSubjectPrefix: 'Portfolio Inquiry from',
+    mailtoFromLabel: 'From',
     intro:
       'I am open to Junior Front-End / UI/UX opportunities and web projects. Send a message using the form or copy my email directly.',
     emailLabel: 'EMAIL',

@@ -173,20 +173,6 @@
   animation: static-jitter 0.12s steps(2, end) infinite;
 }
 
-/* Accessibility: pause animations for visitors who prefer reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  .animate-led-blink,
-  .animate-status-flicker,
-  .oscilloscope-track,
-  .oscilloscope-track-secondary,
-  .oscilloscope-fluctuate,
-  .oscilloscope-static,
-  .animate-radar-spin,
-  .animate-bg-scan {
-    animation: none;
-  }
-}
-
 /* Slow ambient rotation for the background radar rings */
 @keyframes radar-spin {
   from {
@@ -219,4 +205,18 @@
 
 .animate-bg-scan {
   animation: bg-scan 12s linear infinite;
+}
+
+/* Accessibility: pause animations for visitors who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-led-blink,
+  .animate-status-flicker,
+  .oscilloscope-track,
+  .oscilloscope-track-secondary,
+  .oscilloscope-fluctuate,
+  .oscilloscope-static,
+  .animate-radar-spin,
+  .animate-bg-scan {
+    animation: none;
+  }
 }

@@ -7,12 +7,12 @@ import { useLanguage } from '../../hooks/useLanguage';
  * Uses `aria-pressed` so screen readers announce the currently active language.
  */
 export default function LanguageToggle() {
-  const { lang, setLang } = useLanguage();
+  const { lang, setLang, content } = useLanguage();
 
   return (
     <div
       role="group"
-      aria-label="Language selector"
+      aria-label={content.topBar.languageSelectorLabel}
       className="inline-flex items-center border border-gridline-strong bg-void font-mono text-[11px]"
     >
       <span className="hidden items-center px-2 text-ash sm:inline-flex" aria-hidden="true">

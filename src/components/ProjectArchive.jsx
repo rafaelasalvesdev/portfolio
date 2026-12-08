@@ -1,11 +1,11 @@
 // src/components/ProjectArchive.jsx
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { ArrowUpRight, ExternalLink, Search, X } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
 import { GithubIcon } from './ui/BrandIcons';
 import ProjectModal from './ProjectModal';
 
-const CATEGORY_KEYS = ['all', 'frontend', 'fullstack', 'desktop'];
+const CATEGORY_KEYS = ['all', 'frontend', 'fullstack', 'mobile', 'desktop'];
 
 export default function ProjectArchive() {
   const { content } = useLanguage();
@@ -16,6 +16,20 @@ export default function ProjectArchive() {
   const [sortBy, setSortBy] = useState('featured');
   // Store only the ID so switching languages translates the open modal automatically
   const [activeProjectId, setActiveProjectId] = useState(null);
+  const [failedImages, setFailedImages] = useState(() => new Set());
+
+  const handleCloseModal = useCallback(() => {
+    setActiveProjectId(null);
+  }, []);
+
+  const handleImageError = useCallback((projectId) => {
+    setFailedImages((prev) => {
+      if (prev.has(projectId)) return prev;
+      const next = new Set(prev);
+      next.add(projectId);
+      return next;
+    });
+  }, []);
 
   const activeProject = useMemo(
     () => projects.find((item) => item.id === activeProjectId) ?? null,
@@ -44,8 +58,10 @@ export default function ProjectArchive() {
         return matchesCategory && matchesQuery;
       })
       .sort((a, b) => {
-        if (sortBy === 'latest') return b.year - a.year;
-        return Number(b.featured) - Number(a.featured) || b.year - a.year;
+        if (sortBy === 'latest') {
+          return b.year - a.year || Number(b.code) - Number(a.code);
+        }
+        return Number(b.featured) - Number(a.featured) || Number(a.code) - Number(b.code);
       });
   }, [projects, searchQuery, selectedCategory, sortBy]);
 
@@ -56,7 +72,10 @@ export default function ProjectArchive() {
   };
 
   return (
-    <section id="projects" className="mx-auto max-w-6xl scroll-mt-36 px-4 pt-14 sm:px-6">
+    <section
+      id="projects"
+      className="mx-auto max-w-6xl scroll-mt-60 px-4 pt-14 sm:scroll-mt-36 sm:px-6"
+    >
       <div className="border border-signal-orange bg-chassis">
         {/* Bold Orange Top Header Bar */}
         <div className="h-2 w-full bg-signal-orange" />
@@ -107,7 +126,7 @@ export default function ProjectArchive() {
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
-                  aria-label="Clear search"
+                  aria-label={projectsSection.clearSearchLabel}
                   className="absolute top-1/2 right-3 -translate-y-1/2 cursor-pointer text-ash hover:text-bone"
                 >
                   <X className="h-4 w-4" />
@@ -135,7 +154,11 @@ export default function ProjectArchive() {
           </div>
 
           {/* Category Filter Chips */}
-          <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Project categories">
+          <div
+            className="mt-4 flex flex-wrap gap-2"
+            role="group"
+            aria-label={projectsSection.categoriesAriaLabel}
+          >
             {CATEGORY_KEYS.map((key) => {
               const isSelected = selectedCategory === key;
               return (
@@ -202,24 +225,30 @@ export default function ProjectArchive() {
                   <button
                     type="button"
                     onClick={() => setActiveProjectId(project.id)}
+                    aria-label={`${projectsSection.inspectBtn}: ${project.title}`}
                     className="relative aspect-[16/10] w-full cursor-pointer overflow-hidden border-b border-gridline bg-chassis text-left"
                   >
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      onError={(e) => {
-                        e.currentTarget.style.display = 'none';
-                      }}
-                      className="relative z-10 h-full w-full object-cover transition duration-300 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 flex flex-col justify-between p-4 font-mono">
-                      <span className="text-[10px] tracking-widest text-ash">
-                        • UNIT {project.code} // {project.year}
-                      </span>
-                      <span className="font-display text-lg font-bold tracking-wider text-bone/75 uppercase">
-                        {project.id}
-                      </span>
-                    </div>
+                    {project.image && !failedImages.has(project.id) ? (
+                      <img
+                        src={project.image}
+                        alt=""
+                        loading="lazy"
+                        onError={() => handleImageError(project.id)}
+                        className="relative z-10 h-full w-full object-cover object-top transition duration-300 group-hover:scale-105"
+                      />
+                    ) : (
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-0 flex flex-col justify-between p-4 font-mono"
+                      >
+                        <span className="text-[10px] tracking-widest text-ash">
+                          • {projectsSection.unitPrefix} {project.code} // {project.year}
+                        </span>
+                        <span className="font-display text-lg font-bold tracking-wider text-bone/75 uppercase">
+                          {project.id}
+                        </span>
+                      </div>
+                    )}
                   </button>
 
                   {/* Card Body with Signature Orange Index Strip */}
@@ -277,15 +306,17 @@ export default function ProjectArchive() {
                         </a>
                       )}
 
-                      <a
-                        href={project.repoUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={`${projectsSection.repoBtn}: ${project.title}`}
-                        className="border border-gridline-strong p-1.5 text-bone transition hover:border-signal-orange hover:text-signal-orange"
-                      >
-                        <GithubIcon className="h-3.5 w-3.5" />
-                      </a>
+                      {project.repoUrl && (
+                        <a
+                          href={project.repoUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={`${projectsSection.repoBtn}: ${project.title}`}
+                          className="border border-gridline-strong p-1.5 text-bone transition hover:border-signal-orange hover:text-signal-orange"
+                        >
+                          <GithubIcon className="h-3.5 w-3.5" />
+                        </a>
+                      )}
                     </div>
                   </div>
                 </article>
@@ -296,7 +327,7 @@ export default function ProjectArchive() {
       </div>
 
       {/* Case-Study Detail Modal */}
-      <ProjectModal project={activeProject} onClose={() => setActiveProjectId(null)} />
+      <ProjectModal project={activeProject} onClose={handleCloseModal} />
     </section>
   );
 }

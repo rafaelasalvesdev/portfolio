@@ -1,19 +1,55 @@
 // src/components/ProjectModal.jsx
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { ExternalLink, X } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
 import { GithubIcon } from './ui/BrandIcons';
 
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
 export default function ProjectModal({ project, onClose }) {
   const { content } = useLanguage();
   const { modal } = content.projectsSection;
+  const dialogRef = useRef(null);
+  const closeButtonRef = useRef(null);
+  const isOpen = Boolean(project);
 
-  // Handle Escape key and prevent body scroll while the modal is open
+  // Handle Escape key, focus trapping/restoration, and body scroll lock while open
   useEffect(() => {
-    if (!project) return;
+    if (!isOpen) return;
+
+    const previouslyFocused = document.activeElement;
+    closeButtonRef.current?.focus();
 
     const handleKeyDown = (event) => {
-      if (event.key === 'Escape') onClose();
+      if (event.key === 'Escape') {
+        onClose();
+        return;
+      }
+
+      if (event.key !== 'Tab' || !dialogRef.current) return;
+
+      const focusables = dialogRef.current.querySelectorAll(FOCUSABLE_SELECTOR);
+      if (focusables.length === 0) return;
+
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+
+      if (event.shiftKey) {
+        if (
+          document.activeElement === first ||
+          !dialogRef.current.contains(document.activeElement)
+        ) {
+          event.preventDefault();
+          last.focus();
+        }
+      } else if (
+        document.activeElement === last ||
+        !dialogRef.current.contains(document.activeElement)
+      ) {
+        event.preventDefault();
+        first.focus();
+      }
     };
 
     document.addEventListener('keydown', handleKeyDown);
@@ -23,8 +59,11 @@ export default function ProjectModal({ project, onClose }) {
     return () => {
       document.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = previousOverflow;
+      if (previouslyFocused instanceof HTMLElement && previouslyFocused.isConnected) {
+        previouslyFocused.focus();
+      }
     };
-  }, [project, onClose]);
+  }, [isOpen, onClose]);
 
   if (!project) return null;
 
@@ -38,6 +77,7 @@ export default function ProjectModal({ project, onClose }) {
     >
       {/* Prevent backdrop click handler from firing when clicking inside the modal card */}
       <div
+        ref={dialogRef}
         className="max-h-[90vh] w-full max-w-2xl overflow-y-auto border-2 border-signal-orange bg-chassis"
         onClick={(e) => e.stopPropagation()}
       >
@@ -51,6 +91,7 @@ export default function ProjectModal({ project, onClose }) {
           </div>
 
           <button
+            ref={closeButtonRef}
             type="button"
             onClick={onClose}
             aria-label={modal.closeLabel}
@@ -73,6 +114,20 @@ export default function ProjectModal({ project, onClose }) {
               {project.title}
             </h3>
           </div>
+
+          {/* Optional Preview Screenshot */}
+          {project.image && (
+            <div className="overflow-hidden border border-gridline-strong bg-void">
+              <img
+                src={project.image}
+                alt={project.title}
+                onError={(e) => {
+                  e.currentTarget.parentElement.style.display = 'none';
+                }}
+                className="max-h-72 w-full object-cover object-top"
+              />
+            </div>
+          )}
 
           {/* Overview */}
           <div>
@@ -119,28 +174,32 @@ export default function ProjectModal({ project, onClose }) {
           </div>
 
           {/* Action Buttons */}
-          <div className="flex flex-wrap gap-3 border-t border-gridline pt-5">
-            {project.liveUrl && (
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 bg-signal-orange px-4 py-2 font-mono text-xs font-bold tracking-wider text-void uppercase transition hover:bg-signal-orange-hover"
-              >
-                <ExternalLink className="h-3.5 w-3.5" />
-                <span>{modal.liveDeployment}</span>
-              </a>
-            )}
-            <a
-              href={project.repoUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 border border-bone bg-void px-4 py-2 font-mono text-xs font-bold tracking-wider text-bone uppercase transition hover:bg-bone hover:text-void"
-            >
-              <GithubIcon className="h-3.5 w-3.5" />
-              <span>{modal.sourceCode}</span>
-            </a>
-          </div>
+          {(project.liveUrl || project.repoUrl) && (
+            <div className="flex flex-wrap gap-3 border-t border-gridline pt-5">
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 bg-signal-orange px-4 py-2 font-mono text-xs font-bold tracking-wider text-void uppercase transition hover:bg-signal-orange-hover"
+                >
+                  <ExternalLink className="h-3.5 w-3.5" />
+                  <span>{modal.liveDeployment}</span>
+                </a>
+              )}
+              {project.repoUrl && (
+                <a
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 border border-bone bg-void px-4 py-2 font-mono text-xs font-bold tracking-wider text-bone uppercase transition hover:bg-bone hover:text-void"
+                >
+                  <GithubIcon className="h-3.5 w-3.5" />
+                  <span>{modal.sourceCode}</span>
+                </a>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </div>

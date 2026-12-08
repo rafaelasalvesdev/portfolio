@@ -13,8 +13,8 @@ export default function ProfileDossier() {
   return (
     <div className="mx-auto max-w-6xl space-y-12 px-4 pt-12 sm:px-6">
       {/* SECTION 01: PROFILE DOSSIER */}
-      <section id="profile" className="scroll-mt-36">
-        <TacticalPanel label="PROFILE" rightText={profile.unitCode}>
+      <section id="profile" className="scroll-mt-60 sm:scroll-mt-36">
+        <TacticalPanel label={profile.panelLabel} rightText={profile.unitCode}>
           {/* Section Title Row with Isometric Cube Icon */}
           <div className="flex items-center gap-3 border-b border-gridline pb-4">
             <Box className="h-9 w-9 shrink-0 text-bone" strokeWidth={1.5} aria-hidden="true" />
@@ -63,7 +63,7 @@ export default function ProfileDossier() {
       </section>
 
       {/* SECTION 02: DIAGNOSTICS / SKILL MATRIX */}
-      <section id="skills" className="scroll-mt-36">
+      <section id="skills" className="scroll-mt-60 sm:scroll-mt-36">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Left: Segmented LED Equalizer Bars */}
           <TacticalPanel
@@ -119,7 +119,7 @@ export default function ProfileDossier() {
           {/* Right: Active Toolbelt Grid */}
           <TacticalPanel
             label={skillsSection.toolbeltTitle}
-            rightText={`${TECH_STACK_TAGS.length} MODULES`}
+            rightText={`${TECH_STACK_TAGS.length} ${skillsSection.toolbeltUnit}`}
             className="lg:col-span-5"
           >
             <p className="mb-4 font-mono text-[11px] tracking-[0.18em] text-ash uppercase">

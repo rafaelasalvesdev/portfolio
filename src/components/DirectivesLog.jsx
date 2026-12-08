@@ -9,7 +9,10 @@ export default function DirectivesLog() {
   const totalCount = experienceSection.workItems.length + experienceSection.educationItems.length;
 
   return (
-    <section id="experience" className="mx-auto max-w-6xl scroll-mt-36 px-4 pt-14 sm:px-6">
+    <section
+      id="experience"
+      className="mx-auto max-w-6xl scroll-mt-60 px-4 pt-14 sm:scroll-mt-36 sm:px-6"
+    >
       {/* Section Heading */}
       <div className="mb-5 flex items-center gap-3">
         <Box className="h-8 w-8 text-bone" strokeWidth={1.5} aria-hidden="true" />

@@ -19,11 +19,11 @@ export const SHARED_PROFILE = {
 
   // [EDIT]: Optional Formspree endpoint for the contact form (https://formspree.io)
   // Leave as null to default the form button to opening the visitor's email app
-  formspreeEndpoint: null,
+  formspreeEndpoint: 'https://formspree.io/f/xvkrgnjk',
 
   // [EDIT]: Place your portrait at public/images/portrait.jpg
   // If the file does not exist yet, a styled tactical placeholder renders automatically
-  avatarUrl: '/images/portrait.jpg',
+  avatarUrl: '/images/portrait.jpeg',
 
   // Decorative frequency shown in the Hero receiver bar
   receiverFrequency: '163.000',
@@ -34,12 +34,12 @@ export const SHARED_PROFILE = {
  * Keep keys matched to labels inside en.js and ptBR.js.
  */
 export const SHARED_SKILLS = [
-  { id: 'skill-01', segments: 9 }, // HTML5, CSS3 (Grid/Flexbox) & Responsive UI
-  { id: 'skill-02', segments: 9 }, // UI/UX, Figma, Accessibility & Visual Design
-  { id: 'skill-03', segments: 8 }, // React, Vite & Tailwind CSS
-  { id: 'skill-04', segments: 8 }, // JavaScript, TypeScript & Angular
-  { id: 'skill-05', segments: 7 }, // Python, Django, PostgreSQL & SQL
-  { id: 'skill-06', segments: 8 }, // Git, OOP, Agile & Software Testing
+  { id: 'skill-01', segments: 7 }, // HTML5, CSS3 (Grid/Flexbox) & Responsive UI
+  { id: 'skill-02', segments: 8 }, // UI/UX, Figma, Accessibility & Visual Design
+  { id: 'skill-03', segments: 4 }, // React, Vite & Tailwind CSS
+  { id: 'skill-04', segments: 5 }, // JavaScript, TypeScript & Angular
+  { id: 'skill-05', segments: 4 }, // Python, Django, PostgreSQL & SQL
+  { id: 'skill-06', segments: 5 }, // Git, OOP, Agile & Software Testing
 ];
 
 /**
@@ -75,49 +75,92 @@ export const TECH_STACK_TAGS = [
 
 /**
  * PROJECT METADATA (Linked by `id` inside en.js and ptBR.js)
- * - categoryKey MUST stay language-neutral ('frontend', 'fullstack', 'design')
+ * - categoryKey MUST stay language-neutral ('frontend', 'fullstack', 'mobile', 'desktop')
  *   so switching EN <-> PT-BR never breaks active filters.
- * - Set liveUrl to null if a project has no public deployment (button auto-hides).
+ * - Set image to '/images/<filename>' once you add screenshots to public/images/
+ *   (null renders the tactical blueprint fallback without 404 requests).
+ * - Set liveUrl or repoUrl to null if a project is private or has no public deployment
+ *   (their buttons auto-hide).
  */
 export const SHARED_PROJECTS = {
   'PRJ-01': {
     code: '01',
-    categoryKey: 'frontend',
+    categoryKey: 'fullstack',
     year: 2026,
     featured: true,
-    tags: ['React', 'Vite', 'Tailwind CSS', 'UI/UX'],
-    image: '/images/project-portfolio.jpg',
+    tags: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Dexie', 'Recharts'],
+    image: '/images/guild-hall.png',
     liveUrl: null,
-    repoUrl: 'https://github.com/rafaelasalvesdev',
+    repoUrl: 'https://github.com/rafaelasalvesdev/guild-hall',
   },
   'PRJ-02': {
     code: '02',
-    categoryKey: 'frontend',
-    year: 2025,
+    categoryKey: 'fullstack',
+    year: 2026,
     featured: true,
-    tags: ['Angular', 'TypeScript', 'Bootstrap'],
-    image: '/images/project-reading-tracker.jpg',
+    tags: ['Python', 'Django', 'PostgreSQL', 'Bootstrap', 'Chart.js'],
+    image: '/images/apex-fitness.png',
     liveUrl: null,
-    repoUrl: 'https://github.com/rafaelasalvesdev',
+    repoUrl: 'https://github.com/rafaelasalvesdev/apex-fitness',
   },
   'PRJ-03': {
     code: '03',
-    categoryKey: 'fullstack',
-    year: 2025,
+    categoryKey: 'mobile',
+    year: 2026,
     featured: true,
-    tags: ['Python', 'Django', 'PostgreSQL', 'SQL'],
-    image: '/images/project-lavacar.jpg',
+    tags: ['Flutter', 'Dart', 'Supabase', 'PostgreSQL', 'Provider'],
+    image: '/images/grimorio-rpg.png',
     liveUrl: null,
-    repoUrl: 'https://github.com/rafaelasalvesdev',
+    repoUrl: 'https://github.com/rafaelasalvesdev/grimorio_rpg',
   },
   'PRJ-04': {
     code: '04',
     categoryKey: 'desktop',
     year: 2026,
     featured: true,
-    tags: ['Electron', 'HTML5', 'CSS3', 'JavaScript'],
-    image: '/images/project-ad-astra.jpg',
+    tags: ['Electron', 'Node.js', 'HTML5', 'CSS3', 'JavaScript'],
+    image: '/images/ad-astra.png',
     liveUrl: null,
-    repoUrl: 'https://github.com/rafaelasalvesdev/ad-astra',
+    repoUrl: null, // Private repository while in early development
+  },
+  'PRJ-05': {
+    code: '05',
+    categoryKey: 'frontend',
+    year: 2025,
+    featured: true,
+    tags: ['Angular', 'TypeScript', 'Bootstrap', 'Dexie.js', 'IndexedDB'],
+    image: '/images/lombada.png',
+    liveUrl: null,
+    repoUrl: 'https://github.com/rafaelasalvesdev/lombada',
+  },
+  'PRJ-06': {
+    code: '06',
+    categoryKey: 'frontend',
+    year: 2024,
+    featured: true,
+    tags: ['HTML5', 'CSS3', 'JavaScript', 'i18n', 'GitHub Pages'],
+    image: '/images/author-website-template.png',
+    liveUrl: 'https://rafaelasalvesdev.github.io/author-website-template/',
+    repoUrl: 'https://github.com/rafaelasalvesdev/author-website-template',
+  },
+  'PRJ-07': {
+    code: '07',
+    categoryKey: 'frontend',
+    year: 2025,
+    featured: false,
+    tags: ['HTML5', 'CSS3', 'JavaScript', 'QUnit', 'LocalStorage'],
+    image: '/images/agendamento-salas.png',
+    liveUrl: null,
+    repoUrl: 'https://github.com/rafaelasalvesdev/agendamento_salas',
+  },
+  'PRJ-08': {
+    code: '08',
+    categoryKey: 'frontend',
+    year: 2026,
+    featured: false,
+    tags: ['React', 'Vite', 'Tailwind CSS', 'UI/UX'],
+    image: '/images/portfolio.png',
+    liveUrl: null,
+    repoUrl: 'https://github.com/rafaelasalvesdev/portfolio',
   },
 };

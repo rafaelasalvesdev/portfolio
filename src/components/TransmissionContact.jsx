@@ -1,5 +1,5 @@
 // src/components/TransmissionContact.jsx
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Check, Copy, Send } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
 import { GithubIcon, LinkedinIcon } from './ui/BrandIcons';
@@ -12,13 +12,19 @@ export default function TransmissionContact() {
   const [copied, setCopied] = useState(false);
   const [formState, setFormState] = useState({ name: '', email: '', message: '' });
   const [status, setStatus] = useState('idle'); // 'idle' | 'sending' | 'success' | 'error'
+  const copyTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => clearTimeout(copyTimerRef.current);
+  }, []);
 
   // Copies email address to clipboard with a 2-second visual confirmation
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(profile.email);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = setTimeout(() => setCopied(false), 2000);
     } catch {
       window.location.href = `mailto:${profile.email}`;
     }
@@ -29,9 +35,9 @@ export default function TransmissionContact() {
 
     // If no Formspree endpoint is configured yet, open the user's email client cleanly
     if (!profile.formspreeEndpoint) {
-      const subject = encodeURIComponent(`Portfolio Inquiry from ${formState.name}`);
+      const subject = encodeURIComponent(`${contact.mailtoSubjectPrefix} ${formState.name}`);
       const body = encodeURIComponent(
-        `From: ${formState.name} (${formState.email})\n\n${formState.message}`
+        `${contact.mailtoFromLabel}: ${formState.name} (${formState.email})\n\n${formState.message}`
       );
       window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
       return;
@@ -55,7 +61,10 @@ export default function TransmissionContact() {
 
   return (
     <>
-      <section id="contact" className="mx-auto max-w-6xl scroll-mt-36 px-4 pt-14 pb-16 sm:px-6">
+      <section
+        id="contact"
+        className="mx-auto max-w-6xl scroll-mt-60 px-4 pt-14 pb-16 sm:scroll-mt-36 sm:px-6"
+      >
         <div className="mb-6">
           <h2 className="font-display text-2xl font-bold tracking-wider text-bone uppercase sm:text-3xl">
             {contact.heading}
@@ -127,7 +136,9 @@ export default function TransmissionContact() {
           {/* Right: Contact Form */}
           <TacticalPanel
             label={contact.formTitle}
-            rightText="HTTPS // READY"
+            rightText={
+              profile.formspreeEndpoint ? contact.formStatusHttps : contact.formStatusMailto
+            }
             className="lg:col-span-7"
           >
             <form onSubmit={handleSubmit} className="space-y-4">

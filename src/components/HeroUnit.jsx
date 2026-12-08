@@ -22,9 +22,11 @@ export default function HeroUnit() {
   const [stationIndex, setStationIndex] = useState(0);
   const [isTuning, setIsTuning] = useState(false);
   const [autoScan, setAutoScan] = useState(true);
+  const [failedAvatarUrl, setFailedAvatarUrl] = useState(null);
   const tuningTimerRef = useRef(null);
 
   const currentStation = stations[stationIndex] || stations[0];
+  const avatarFailed = failedAvatarUrl === profile.avatarUrl;
 
   // Switches stations and plays a brief 380ms static/tuning transition
   const tuneToStation = useCallback((nextIndex) => {
@@ -42,20 +44,16 @@ export default function HeroUnit() {
   }, []);
 
   // Auto-cycle through radio stations every 7.5 seconds while AUTO is enabled
+  // Resets the countdown whenever the active station changes manually
   useEffect(() => {
     if (!autoScan || stations.length < 2) return;
 
-    const interval = setInterval(() => {
-      setStationIndex((prev) => (prev + 1) % stations.length);
-      setIsTuning(true);
-      clearTimeout(tuningTimerRef.current);
-      tuningTimerRef.current = setTimeout(() => {
-        setIsTuning(false);
-      }, 380);
+    const timer = setTimeout(() => {
+      tuneToStation((stationIndex + 1) % stations.length);
     }, 7500);
 
-    return () => clearInterval(interval);
-  }, [autoScan, stations.length]);
+    return () => clearTimeout(timer);
+  }, [autoScan, stationIndex, stations.length, tuneToStation]);
 
   const handleManualTune = (index) => {
     if (index === stationIndex) return;
@@ -179,20 +177,21 @@ export default function HeroUnit() {
             />
 
             <div className="relative aspect-4/5 w-full overflow-hidden border border-gridline bg-panel">
-              <img
-                src={profile.avatarUrl}
-                alt={hero.name}
-                onError={(e) => {
-                  e.currentTarget.style.display = 'none';
-                }}
-                className="relative z-10 h-full w-full object-cover"
-              />
-              <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 p-4 text-center font-mono">
-                <span className="border border-signal-orange/50 px-3 py-1 text-xs font-bold text-signal-orange">
-                  {profile.unitCode}
-                </span>
-                <span className="text-[10px] tracking-widest text-ash">{hero.portraitHint}</span>
-              </div>
+              {!avatarFailed ? (
+                <img
+                  src={profile.avatarUrl}
+                  alt={hero.name}
+                  onError={() => setFailedAvatarUrl(profile.avatarUrl)}
+                  className="relative z-10 h-full w-full object-cover"
+                />
+              ) : (
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 p-4 text-center font-mono">
+                  <span className="border border-signal-orange/50 px-3 py-1 text-xs font-bold text-signal-orange">
+                    {profile.unitCode}
+                  </span>
+                  <span className="text-[10px] tracking-widest text-ash">{hero.portraitHint}</span>
+                </div>
+              )}
             </div>
 
             <div className="mt-3 border-t border-gridline pt-2 text-center font-mono">
@@ -337,8 +336,8 @@ export default function HeroUnit() {
             <button
               type="button"
               onClick={() => tuneToStation((stationIndex + 1) % stations.length)}
-              aria-label={`Next radio station (${currentStation.channel})`}
-              title="Click to cycle station"
+              aria-label={`${hero.nextStationLabel} (${currentStation.channel})`}
+              title={hero.tunerTitle}
               className="group relative flex h-16 w-16 cursor-pointer items-center justify-center rounded-full border-2 border-gridline-strong bg-chassis transition hover:border-signal-orange"
             >
               <span

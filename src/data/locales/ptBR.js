@@ -10,6 +10,7 @@ export const ptBR = {
     unitLabel: 'RAFAELA ALVES',
     statusNominal: 'DISPONÍVEL',
     resumeShort: 'CV / PDF',
+    languageSelectorLabel: 'Seletor de idioma',
   },
 
   hero: {
@@ -34,6 +35,8 @@ export const ptBR = {
     autoScanOn: 'AUTO: ON',
     autoScanOff: 'AUTO: OFF',
     tunerLabel: 'DIAL',
+    tunerTitle: 'Clique para trocar de estação',
+    nextStationLabel: 'Próxima estação de rádio',
     transcriptionLabel: 'TRANSCRIÇÃO',
     motto: 'Unindo comunicação visual, tipografia e usabilidade a código limpo e modular.',
     stations: [
@@ -81,6 +84,7 @@ export const ptBR = {
   profile: {
     ...SHARED_PROFILE,
     resumeUrl: '/Rafaela-dos-Santos-Alves-CV-PT.pdf',
+    panelLabel: 'PERFIL',
     sectionTitle: 'RAFAELA DOS SANTOS ALVES',
     sectionSubtitle: 'DESENVOLVEDORA WEB JÚNIOR · FRONT-END E UI/UX',
     callout:
@@ -104,6 +108,7 @@ export const ptBR = {
     meterTitle: 'ÁREAS DE COMPETÊNCIA',
     meterUnit: 'NVL 01—10',
     toolbeltTitle: 'STACK & FERRAMENTAS',
+    toolbeltUnit: 'MÓDULOS',
     skills: [
       { ...SHARED_SKILLS[0], name: 'HTML5, CSS3 (Grid / Flexbox) & Layout Responsivo' },
       { ...SHARED_SKILLS[1], name: 'UI/UX, Figma, IHC, Acessibilidade & Design Visual' },
@@ -203,14 +208,19 @@ export const ptBR = {
     subheading: 'SELECIONE UMA UNIDADE PARA INSPECIONAR A ARQUITETURA E OS DETALHES',
     unitsLabel: 'UNIDADES',
     unitsSublabel: 'REGISTRADAS NO ARQUIVO',
-    searchPlaceholder: 'BUSCAR POR TÍTULO, RECURSO OU TECNOLOGIA (EX: REACT, ANGULAR, DJANGO)...',
+    unitPrefix: 'UNIDADE',
+    searchPlaceholder:
+      'BUSCAR POR TÍTULO, RECURSO OU TECNOLOGIA (EX: NEXT.JS, DJANGO, FLUTTER, ANGULAR)...',
+    clearSearchLabel: 'Limpar busca',
     sortLabel: 'Ordenar projetos',
     sortFeatured: 'ORDEM: DESTAQUES',
     sortLatest: 'ORDEM: MAIS RECENTES',
+    categoriesAriaLabel: 'Categorias de projetos',
     categories: {
       all: 'TODOS',
       frontend: 'FRONT-END',
       fullstack: 'FULL-STACK',
+      mobile: 'MOBILE',
       desktop: 'DESKTOP',
     },
     emptyTitle: '[ SEM SINAL DE DADOS ]',
@@ -235,62 +245,122 @@ export const ptBR = {
     {
       id: 'PRJ-01',
       ...SHARED_PROJECTS['PRJ-01'],
-      badge: 'FRONT-END',
-      status: 'NO AR',
-      title: 'Portfólio Web Bilíngue',
+      badge: 'FULL-STACK',
+      status: 'CONCLUÍDO',
+      title: "The Adventurer's Guild Hall",
       shortDescription:
-        'Aplicação web responsiva de portfólio pessoal com React, Vite e Tailwind CSS, com alternância bilíngue (PT-BR/EN) para recrutadores locais e internacionais.',
+        'Portfólio interativo inspirado em guildas medievais de RPG de mesa em Next.js App Router, com dado d20 jogável, ficha com gráfico radar, grimório drag-and-drop e diário em IndexedDB.',
       longDescription:
-        'Portfólio profissional desenvolvido para apresentar projetos de desenvolvimento web e design UI/UX com arquitetura modular, estética autoral e leitura rápida.',
+        'Portfólio profissional com estética de livros clássicos de D&D, unindo narrativa visual à arquitetura moderna em Next.js 16 e React 19 — incluindo Quest Log com filtros por raridade, rolagem de iniciativa com d20 e formulário com Server Actions.',
       challenge:
-        'Estruturar layouts adaptativos para diferentes tamanhos de tela mantendo todo o conteúdo, filtros e currículo sincronizados entre português e inglês sem camadas desnecessárias.',
+        'Integrar recursos interativos complexos — montagem de habilidades via drag-and-drop acessível, notas persistidas localmente em tempo real e envio validado de e-mails — preservando a identidade visual medieval e alta performance.',
       solution:
-        'Desenvolvido com componentes modulares em React + Vite, utilitários responsivos em Tailwind CSS e gerenciamento de idioma via Context API com persistência local.',
+        'Desenvolvido em Next.js 16 (App Router, Cache Components), TypeScript e Tailwind CSS 4, integrando Recharts no gráfico radar de atributos, @dnd-kit/core no Spellbook, Dexie 4 (IndexedDB) no Diário e Server Actions com Zod, Resend e proteção honeypot.',
     },
     {
       id: 'PRJ-02',
       ...SHARED_PROJECTS['PRJ-02'],
-      badge: 'FRONT-END',
+      badge: 'FULL-STACK',
       status: 'CONCLUÍDO',
-      title: 'Aplicação Web Tracker de Leitura',
+      title: 'Apex Fitness — Controle de Chaves para Academias',
       shortDescription:
-        'Aplicação web completa de CRUD para gerenciar livros, perfis de usuário e listas de leitura personalizadas, com filtros dinâmicos e gamificação.',
+        'Sistema full-stack em Django para inventário de chaves, empréstimos múltiplos, reservas sem conflito, fluxo de renovações, gráficos em Chart.js e alertas automáticos por e-mail.',
       longDescription:
-        'Plataforma web criada para organizar bibliotecas pessoais, acompanhar o progresso de leitura e incentivar hábitos através de um sistema de conquistas.',
+        'Aplicação web desenvolvida como Projeto Integrador (Colégio Politécnico — UFSM) em 8 apps modulares do Django para centralizar controle físico de chaves, ambientes, empréstimos, reservas e auditoria operacional de academias.',
       challenge:
-        'Integrar múltiplas operações CRUD (livros, perfis e listas customizadas) com filtros dinâmicos por gênero e regras de conquistas em uma interface clara.',
+        'Modelar regras de negócio complexas — chaves mestras e multiambiente, validação de acesso principal para salas internas, prevenção de conflitos em reservas, controle de perfis de acesso e histórico auditável bloqueado após devolução.',
       solution:
-        'Arquitetura baseada em componentes modulares com Angular e TypeScript combinada a layouts responsivos construídos com Bootstrap.',
+        'Arquitetado com 8 apps Django 6 em Python aplicando herança e composição em POO, persistência em SQLite/PostgreSQL, formsets dinâmicos de múltiplas chaves, painel em Bootstrap 5 + Chart.js e disparo real de notificações por e-mail para atrasos e renovações.',
     },
     {
       id: 'PRJ-03',
       ...SHARED_PROJECTS['PRJ-03'],
-      badge: 'FULL-STACK',
+      badge: 'MOBILE',
       status: 'CONCLUÍDO',
-      title: 'Sistema de Controle de LavaCar',
+      title: 'D&D Grimório de Magias',
       shortDescription:
-        'Aplicação web full-stack para gerenciar atendimentos, serviços e registros operacionais de um LavaCar com persistência relacional.',
+        'Grimório digital multiplataforma em Flutter para conjuradores de RPG de mesa, com gestão de múltiplos personagens, controle de espaços de magia e sincronização em nuvem no Supabase.',
       longDescription:
-        'Sistema voltado à organização da rotina operacional de um LavaCar, centralizando cadastro de atendimentos, serviços prestados e consultas rápidas no dia a dia.',
+        'Aplicativo mobile e web desenvolvido para jogadores de D&D organizarem múltiplos personagens conjuradores, manterem grimórios isolados por ficha, acompanharem espaços de magia por círculo (I–IX) e sincronizarem dados na nuvem.',
       challenge:
-        'Estruturar regras de negócio confiáveis e manter a consistência dos registros operacionais para facilitar o controle diário.',
+        'Isolar os grimórios de cada personagem oferecendo busca rápida, filtros por preparadas/truques/círculo, conjuração com um toque, reset de Descanso Longo, sugestões automáticas de espaços de D&D 5e por classe/nível e persistência segura.',
       solution:
-        'Modelagem de esquema relacional em PostgreSQL/SQL integrada à lógica de negócio e views construídas em Python e Django.',
+        'Desenvolvido em Flutter e Dart com arquitetura em camadas (model, repository, service, controller, ui), gerenciamento de estado com Provider, Supabase + PostgreSQL com políticas RLS, upload de retrato com fallback de brasão de classe e testes automatizados.',
     },
     {
       id: 'PRJ-04',
       ...SHARED_PROJECTS['PRJ-04'],
       badge: 'DESKTOP',
       status: 'EM ANDAMENTO',
-      title: 'Ad Astra — Hub Desktop Offline-First',
+      title: 'Ad Astra — Estúdio Criativo Offline-First',
       shortDescription:
-        'Módulo de Galeria de Prompts de um app desktop em Electron com imagens de referência, tags coloridas e persistência direta no disco local.',
+        'App desktop offline-first em Electron que une Evernote e Notion para escritores e Mestres de RPG — em estágio inicial, com a Galeria de Prompts e salvamento local de imagens já construídos.',
       longDescription:
-        'Ambiente desktop offline-first projetado para organizar prompts e referências visuais sem depender de conexão ou armazenamento temporário do navegador.',
+        'Projeto autoral pensado para criadores organizarem romances e ideias em cadernos, desenvolverem worldbuilding, personagens, árvores genealógicas, um painel modular personalizável e referências visuais totalmente offline no disco local. Atualmente em desenvolvimento inicial, com o módulo de Galeria de Prompts ativo.',
       challenge:
-        'Evitar a perda de dados e imagens causada por limpeza de cache do navegador, garantindo funcionamento 100% offline e organização visual intuitiva.',
+        'Projetar uma arquitetura desktop privada e sem dependência de nuvem em que manuscritos e imagens de referência fiquem salvos em uma pasta local portátil, imune à limpeza de cache do navegador.',
       solution:
-        'Implementado em Electron com HTML5, CSS3 e JavaScript, com suporte a imagens de referência, tags coloridas e salvamento direto em arquivos no disco local.',
+        'Desenvolvido em Electron, Node.js, HTML5, CSS3 e JavaScript puro com handlers IPC para persistência em JSON e gravação direta de imagens no disco (incluindo limpeza automática de arquivos sem uso e colagem de imagens da área de transferência), sobre uma interface editorial própria.',
+    },
+    {
+      id: 'PRJ-05',
+      ...SHARED_PROJECTS['PRJ-05'],
+      badge: 'FRONT-END',
+      status: 'CONCLUÍDO',
+      title: 'Lombada — Organizador de Leituras',
+      shortDescription:
+        'SPA offline-first em Angular 19 inspirada no Goodreads, com CRUD de livros e leitores, estante virtual, upload de capas e sistema gamificado de níveis e medalhas.',
+      longDescription:
+        'Aplicação web single-page desenvolvida na UFSM para catalogar bibliotecas pessoais, acompanhar leituras (Quero Ler, Lendo, Concluído), gerenciar perfis da comunidade e desbloquear patentes e medalhas conforme livros concluídos.',
+      challenge:
+        'Coordenar operações completas de CRUD para livros e leitores — com upload de capas e avatares em Base64, validação de formulários reativos, filtros por gênero e cálculo automático de patentes — funcionando 100% offline.',
+      solution:
+        'Implementado com componentes standalone em Angular 19, TypeScript, Reactive Forms e Bootstrap 5.3, utilizando Dexie.js (IndexedDB) para persistência local no navegador e SweetAlert2 para modais de confirmação e alertas.',
+    },
+    {
+      id: 'PRJ-06',
+      ...SHARED_PROJECTS['PRJ-06'],
+      badge: 'FRONT-END',
+      status: 'NO AR',
+      title: 'Inkwell Studio — Template para Autores',
+      shortDescription:
+        'Template bilíngue (EN/PT-BR) sem dependências para escritores e autores de Ficção Interativa, com tema claro/escuro, mini-demo jogável e central de devlogs com busca.',
+      longDescription:
+        'Template estático multipáginas e responsivo projetado para romancistas, criadores de Ficção Interativa e Visual Novels apresentarem obras futuras, projetos em andamento com barras de progresso, lançamentos, modais de lore e devlogs.',
+      challenge:
+        'Entregar uma experiência editorial rica — troca instantânea de idioma, alternância de tema claro/escuro persistente, escolhas interativas com barras de atributos e leitor dinâmico de notícias via URL — sem frameworks ou bundlers.',
+      solution:
+        'Construído em HTML5, variáveis CSS3 e JavaScript puro com dicionário centralizado i18nData, persistência em localStorage, busca e filtros em tempo real nos devlogs e publicação ao vivo no GitHub Pages.',
+    },
+    {
+      id: 'PRJ-07',
+      ...SHARED_PROJECTS['PRJ-07'],
+      badge: 'FRONT-END',
+      status: 'CONCLUÍDO',
+      title: 'Sistema de Agendamento de Salas — UFSM',
+      shortDescription:
+        'Aplicação web client-side de reserva de salas criada em Engenharia de Software na UFSM, com detecção automática de conflito de horários e 14 testes QUnit com 100% de cobertura.',
+      longDescription:
+        'Aplicação acadêmica alinhada à identidade visual institucional da UFSM para gerenciar salas de aula, laboratórios e auditórios com painel cronológico de reservas ativas e prevenção de agendamentos duplicados.',
+      challenge:
+        'Garantir detecção precisa de sobreposição de intervalos (permitindo agendamentos consecutivos sem bloqueio indevido) e manter as regras de negócio isoladas do DOM para testes automatizados.',
+      solution:
+        'Separação entre camada pura de regras (*-core.js) e interface (*-view.js) em JavaScript ES6+ com localStorage, atingindo 100% de cobertura NYC em 14 testes unitários com QUnit, ESLint, diagramas UML e documentação MkDocs via GitHub Actions.',
+    },
+    {
+      id: 'PRJ-08',
+      ...SHARED_PROJECTS['PRJ-08'],
+      badge: 'FRONT-END',
+      status: 'ATIVO',
+      title: 'Portfólio Web Bilíngue',
+      shortDescription:
+        'Portfólio pessoal responsivo com estética de HUD tático construído em React 19, Vite e Tailwind CSS 4, com alternância EN/PT-BR, receptor de rádio interativo e arquivo filtrável de projetos.',
+      longDescription:
+        'Portfólio profissional de desenvolvimento front-end e UI/UX com identidade visual tática em carmesim escuro, arquitetura modular em React, currículos sincronizados por idioma, navegação scrollspy e modais acessíveis por teclado.',
+      challenge:
+        'Equilibrar uma direção visual autoral de interface industrial com responsividade, acessibilidade por teclado e prefers-reduced-motion, além de tradução completa EN/PT-BR sem bibliotecas externas.',
+      solution:
+        'Desenvolvido em React 19, Vite e Tailwind CSS 4 com Context API própria e persistência em localStorage, animações em SVG/CSS para o osciloscópio e separação limpa entre dados compartilhados e dicionários de idioma.',
     },
   ],
 
@@ -299,6 +369,10 @@ export const ptBR = {
     subheading: 'ABERTA A VAGAS DE DESENVOLVEDORA WEB JÚNIOR (FRONT-END & UI/UX)',
     channelsTitle: 'CANAIS DIRETOS',
     formTitle: 'ENVIAR MENSAGEM',
+    formStatusHttps: 'HTTPS // PRONTO',
+    formStatusMailto: 'MAILTO // PRONTO',
+    mailtoSubjectPrefix: 'Contato via Portfólio de',
+    mailtoFromLabel: 'De',
     intro:
       'Estou aberta a oportunidades em desenvolvimento Front-End, UI/UX e projetos web. Envie uma mensagem pelo formulário ou copie meu e-mail diretamente.',
     emailLabel: 'E-MAIL',
