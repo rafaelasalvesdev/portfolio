@@ -146,8 +146,8 @@ export default function HeroUnit() {
                 <LinkedinIcon className="h-4 w-4" />
               </a>
               <a
-                href={`mailto:${profile.email}`}
-                aria-label="Email"
+                href="#contact"
+                aria-label={content.contact.emailLabel}
                 className="border border-gridline-strong bg-void p-2.5 text-ash transition hover:border-signal-orange hover:text-signal-orange"
               >
                 <Mail className="h-4 w-4" />
