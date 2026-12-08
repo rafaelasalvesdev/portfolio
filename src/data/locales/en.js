@@ -18,7 +18,7 @@ export const en = {
     name: 'RAFAELA DOS SANTOS ALVES',
     subline: 'JUNIOR WEB DEVELOPER / FRONT-END / UI & UX DESIGN',
     statusCardLabel: 'OPERATIONAL SUMMARY',
-    statusBadge: 'NOMINAL',
+    statusBadge: 'ONLINE',
     pitch:
       'Junior web developer graduated from the Technical Program in Internet Systems at UFSM, with professional experience in graphic design and UI/UX. I combine visual communication, typography, and usability with clean, modular code to build responsive and accessible web interfaces.',
     availabilityLabel: 'AVAILABILITY',

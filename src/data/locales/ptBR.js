@@ -18,7 +18,7 @@ export const ptBR = {
     name: 'RAFAELA DOS SANTOS ALVES',
     subline: 'DESENVOLVEDORA WEB JÚNIOR / FRONT-END / DESIGN UI/UX',
     statusCardLabel: 'RESUMO OPERACIONAL',
-    statusBadge: 'NOMINAL',
+    statusBadge: 'ONLINE',
     pitch:
       'Desenvolvedora web júnior formada no Curso Técnico em Informática para Internet na UFSM, com experiência profissional em design gráfico e UI/UX. Combino comunicação visual, tipografia e usabilidade a código limpo e modular para criar interfaces responsivas e acessíveis.',
     availabilityLabel: 'DISPONIBILIDADE',

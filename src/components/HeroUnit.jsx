@@ -78,13 +78,13 @@ export default function HeroUnit() {
             + {hero.subline}
           </p>
 
-          {/* Status & Elevator Pitch Box with Blinking NOMINAL Indicator */}
+          {/* Status & Elevator Pitch Box with Blinking ONLINE Indicator */}
           <div className="mt-6 border border-gridline-strong bg-void/90 p-4">
             <div className="mb-2 flex items-center justify-between border-b border-gridline pb-2 font-mono text-[10px] tracking-widest uppercase">
               <span className="text-ash">{hero.statusCardLabel}</span>
-              <span className="flex items-center gap-1.5 text-telemetry">
+              <span className="flex items-center gap-1.5 text-status-online">
                 <span
-                  className="h-2 w-2 rounded-full bg-telemetry text-telemetry animate-led-blink"
+                  className="h-2 w-2 rounded-full bg-status-online text-status-online animate-led-blink"
                   aria-hidden="true"
                 />
                 <span className="animate-status-flicker font-bold">{hero.statusBadge}</span>

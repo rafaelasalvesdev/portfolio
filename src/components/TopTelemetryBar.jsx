@@ -41,7 +41,7 @@ export default function TopTelemetryBar() {
           <div className="hidden items-center gap-3 font-mono text-[11px] text-ash md:flex">
             <span className="flex items-center gap-1.5 border border-gridline bg-chassis px-2.5 py-1">
               <span
-                className="h-1.5 w-1.5 rounded-full bg-telemetry text-telemetry animate-led-blink"
+                className="h-1.5 w-1.5 rounded-full bg-status-online text-status-online animate-led-blink"
                 aria-hidden="true"
               />
               <span className="text-bone">{topBar.statusNominal}</span>
